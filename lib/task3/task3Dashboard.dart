@@ -12,19 +12,21 @@ class _Task3dashboardState extends State<Task3dashboard> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Task3")),
-      body: Center(
-        child: Column(
-          children: [
-            Text(
-              "Hello, Flutter! Check My Font Size And Color Also",
-              style: TextStyle(color: Colors.pinkAccent, fontSize: 50),
-            ),
-            SizedBox(height: 20),
-            Text(
-              "Hello, Flutter! Check My Font Size And Color Also",
-              style: TextStyle(color: Colors.greenAccent, fontSize: 100),
-            ),
-          ],
+      body: SingleChildScrollView(
+        child: Center(
+          child: Column(
+            children: [
+              Text(
+                "Hello, Flutter! Check My Font Size And Color Also",
+                style: TextStyle(color: Colors.pinkAccent, fontSize: 50),
+              ),
+              SizedBox(height: 20),
+              Text(
+                "Hello, Flutter! Check My Font Size And Color Also",
+                style: TextStyle(color: Colors.greenAccent, fontSize: 100),
+              ),
+            ],
+          ),
         ),
       ),
     );

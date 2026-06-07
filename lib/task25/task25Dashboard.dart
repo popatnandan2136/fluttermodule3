@@ -1,25 +1,24 @@
 import 'package:flutter/material.dart';
 
-class Task20dashboard extends StatefulWidget {
-  const Task20dashboard({super.key});
+class Task25dashboard extends StatefulWidget {
+  const Task25dashboard({super.key});
 
   @override
-  State<Task20dashboard> createState() => _Task20dashboardState();
+  State<Task25dashboard> createState() =>
+      _Task25dashboardState();
 }
 
-class _Task20dashboardState extends State<Task20dashboard> {
+class _Task25dashboardState
+    extends State<Task25dashboard> {
   final TextEditingController taskController =
   TextEditingController();
 
-  List<Map<String, dynamic>> tasks = [];
+  List<String> tasks = [];
 
   void addTask() {
     if (taskController.text.isNotEmpty) {
       setState(() {
-        tasks.add({
-          "title": taskController.text,
-          "completed": false,
-        });
+        tasks.add(taskController.text);
       });
 
       taskController.clear();
@@ -30,17 +29,17 @@ class _Task20dashboardState extends State<Task20dashboard> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Task Manager"),
+        title: const Text("Todo App"),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(15),
         child: Column(
           children: [
             TextField(
               controller: taskController,
               decoration: const InputDecoration(
-                labelText: "Enter Task",
                 border: OutlineInputBorder(),
+                labelText: "Enter Task",
               ),
             ),
 
@@ -57,14 +56,21 @@ class _Task20dashboardState extends State<Task20dashboard> {
               child: ListView.builder(
                 itemCount: tasks.length,
                 itemBuilder: (context, index) {
-                  return CheckboxListTile(
-                    title: Text(tasks[index]["title"]),
-                    value: tasks[index]["completed"],
-                    onChanged: (value) {
+                  return Dismissible(
+                    key: Key(tasks[index]),
+                    background: Container(
+                      color: Colors.red,
+                    ),
+                    onDismissed: (direction) {
                       setState(() {
-                        tasks[index]["completed"] = value!;
+                        tasks.removeAt(index);
                       });
                     },
+                    child: Card(
+                      child: ListTile(
+                        title: Text(tasks[index]),
+                      ),
+                    ),
                   );
                 },
               ),
