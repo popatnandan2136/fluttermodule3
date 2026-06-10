@@ -1,4 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:fluttermodule3/extra.dart';
+import 'package:fluttermodule3/extra2.dart';
+import 'package:fluttermodule3/sessions/session1/IconReplacementScreen.dart';
+import 'package:fluttermodule3/sessions/session1/WidgetOrderScreen.dart';
+import 'package:fluttermodule3/sessions/session1/WidgetTreeScreen.dart';
+import 'package:fluttermodule3/sessions/session1/user_greeting.dart';
+import 'package:fluttermodule3/sessions/session2/ProductCardScreen.dart';
+import 'package:fluttermodule3/sessions/session2/follower_count_widget.dart';
+import 'package:fluttermodule3/sessions/session2/song_title_card.dart';
+import 'package:fluttermodule3/sessions/session2/song_title_card_stateful.dart';
+import 'package:fluttermodule3/sessions/session3/insta_profile.dart';
+import 'package:fluttermodule3/sessions/session4/flipkart_product_card.dart';
+import 'package:fluttermodule3/sessions/session4/my_simple_row.dart';
+import 'package:fluttermodule3/sessions/session4/spotify_playlist_card.dart';
+import 'package:fluttermodule3/sessions/session4/zomato_menu_bar.dart';
+import 'package:fluttermodule3/sessions/session5/song_info_screen.dart';
+import 'package:fluttermodule3/sessions/session6/favorite_product_card.dart';
+import 'package:fluttermodule3/sessions/session6/like_button.dart';
+import 'package:fluttermodule3/sessions/session6/playlist_voting.dart';
+import 'package:fluttermodule3/sessions/session6/rating_bar.dart';
+import 'package:fluttermodule3/sessions/session7/chat_bubble.dart';
+import 'package:fluttermodule3/sessions/session7/profile_tabs.dart';
+import 'package:fluttermodule3/sessions/session7/responsive_grid.dart';
+import 'package:fluttermodule3/sessions/session7/restaurant_card.dart';
+import 'package:fluttermodule3/sessions/session8/MusicThemeScreen.dart';
+import 'package:fluttermodule3/sessions/session8/song_tile.dart';import 'package:fluttermodule3/sessions/session9/AppButtonScreen.dart';
+import 'package:fluttermodule3/sessions/session9/OfferBannerScreen.dart';
+import 'package:fluttermodule3/sessions/session9/PlaylistCardScreen.dart';
+import 'package:fluttermodule3/sessions/session9/restaurant_card.dart' hide RestaurantCard;
 import 'package:fluttermodule3/task1/task1Dashboard.dart';
 import 'package:fluttermodule3/task10/task10Dashboard.dart';
 import 'package:fluttermodule3/task11/task11Dashboard.dart';
@@ -57,6 +86,127 @@ class Dashboard extends StatefulWidget {
 
 class _DashboardState extends State<Dashboard> {
   final List<Map<String, dynamic>> tasks = [
+    {
+      'title': 'Session 1 - User Greeting',
+      'screen': const UserGreeting(),
+    },
+    {
+      'title': 'Session 1 - Icon Replacement',
+      'screen': const IconReplacementScreen(),
+    },
+    {
+      'title': 'Session 1 - Widget Order',
+      'screen': const WidgetOrderScreen(),
+    },
+    {
+      'title': 'Session 1 - Widget Tree',
+      'screen': const WidgetTreeScreen(),
+    },
+
+    {
+      'title': 'Session 2 - Song Title Card',
+      'screen': const SongTitleCard(),
+    },
+    {
+      'title': 'Session 2 - Product Card',
+      'screen': const ProductCardScreen(),
+    },
+    {
+      'title': 'Session 2 - Like Song Card',
+      'screen': const SongTitleCardStateful(),
+    },
+    {
+      'title': 'Session 2 - Follower Counter',
+      'screen': const FollowerCountWidget(),
+    },
+
+    {
+      'title': 'Session 3 - Insta Profile',
+      'screen': const InstaProfile(),
+    },
+
+    {
+      'title': 'Session 4 - Simple Row',
+      'screen': const MySimpleRow(),
+    },
+    {
+      'title': 'Session 4 - Zomato Menu',
+      'screen': const ZomatoMenuScreen(),
+    },
+    {
+      'title': 'Session 4 - Flipkart Product Card',
+      'screen': const FlipkartProductCardScreen(),
+    },
+    {
+      'title': 'Session 4 - Spotify Playlist',
+      'screen': const SpotifyPlaylistScreen(),
+    },
+
+    {
+      'title': 'Session 5 - Song Info Screen',
+      'screen': const SongInfoScreen(),
+    },
+
+    {
+      'title': 'Session 6 - Like Button',
+      'screen': const LikeButton(),
+    },
+    {
+      'title': 'Session 6 - Playlist Voting',
+      'screen': const PlaylistVotingScreen(),
+    },
+    {
+      'title': 'Session 6 - Favorite Product',
+      'screen': const FavoriteProductScreen(),
+    },
+    {
+      'title': 'Session 6 - Rating Bar',
+      'screen': const RatingBarWidget(),
+    },
+
+    {
+      'title': 'Session 7 - Restaurant Card',
+      'screen': const RestaurantCard(),
+    },
+    {
+      'title': 'Session 7 - Profile Tabs',
+      'screen': const ProfileTabsScreen(),
+    },
+    {
+      'title': 'Session 7 - Responsive Grid',
+      'screen': const ResponsiveGridScreen(),
+    },
+    {
+      'title': 'Session 7 - Chat Bubble',
+      'screen': const ChatBubbleScreen(),
+    },
+
+    {
+      'title': 'Session 8 - Music Theme',
+      'screen': const MusicThemeScreen(),
+    },
+    {
+      'title': 'Session 8 - Song Tile',
+      'screen': const SongTile(
+        songName: 'New',
+      ),
+    },
+    {
+    'title': 'Session 9 - Playlist Card',
+    'screen': const PlaylistCardScreen(),
+    },
+    {
+      'title': 'Session 9 - Restaurant List',
+      'screen': const RestaurantListScreen(),
+    },
+    {
+    'title': 'Session 9 - Offer Banner',
+    'screen': const OfferBannerScreen(),
+    },
+    {
+    'title': 'Session 9 - App Button',
+    'screen': const AppButtonScreen(),
+    },
     {
       'title': 'Task 1',
       'screen': const Task1dashboard(), 
@@ -244,6 +394,14 @@ class _DashboardState extends State<Dashboard> {
     {
       'title': 'CustomButtonDashboard',
       'screen': const CustomButtonDashboard(),
+    },
+    {
+      'title': 'Extra',
+      'screen': const Extra(),
+    },
+    {
+      'title': 'Extra2',
+      'screen': const Extra2(),
     },
   ];
 
